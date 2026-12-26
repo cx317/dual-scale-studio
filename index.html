@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双尺度藏图 · 影像工作台</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+<header><div class="brand"><i></i>双尺度藏图</div><nav><button id="live" aria-pressed="true">双图融合</button><button id="gallery" aria-pressed="false">实机作品</button></nav><button id="info">使用说明</button></header>
+<main>
+<aside><h2>选择素材</h2><div class="row" id="pairs"><button>麦田</button><button>海岸</button><button>树林</button></div>
+<div class="inputs"><div><div class="stack"><canvas id="near"></canvas><canvas id="ink" aria-label="近景保护区"></canvas></div><button id="pickA">换近景 ＋</button></div><div><canvas id="far"></canvas><button id="pickB">换远景 ＋</button></div></div>
+<input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div id="editing"><div class="row"><b>保护画笔</b><button id="undo">撤销</button><button id="clear">清空</button></div><small>在近景上涂画，保留选中区域。</small><label>画笔直径<output></output><input type="range" id="pen" min="8" max="150" value="50"></label>
+<div class="row divider"><h2>调整画面</h2><button id="reset">恢复默认</button></div>
+<label>远观显现<output></output><input type="range" id="strength" min="0" max="100" value="80"></label>
+<label>近景细节<output></output><input type="range" id="detail" min="100" max="200" value="130"></label>
+<label>目标柔化<output></output><input type="range" id="smooth" min="0" max="24" value="9"></label></div>
+<div id="records" hidden><h2>GPU 实机存档</h2><p>选择一幅作品，比较不同设置下的形状与纹理。此处展示预先生成的图像。</p><div id="versions"></div></div></aside>
+<section><div class="row"><h2 id="title">近观</h2><button id="compare">按住看原图</button></div><div class="frame"><canvas id="output"></canvas></div><div class="row foot"><span id="status" role="status">正在载入…</span><span>512 × 512</span></div></section>
+<article><h2>远观</h2><figure><canvas id="big"></canvas>128 px</figure><figure><canvas id="mid"></canvas>64 px</figure><figure><canvas id="small"></canvas>32 px</figure><button id="preview">六档对比</button><button id="save">保存 PNG</button></article></main>
+<footer>图像处理课程设计　/　图像重构与视觉探索 <button id="credit">素材署名与许可</button></footer>
+<dialog id="help"><button class="exit">关闭 ×</button><h2>怎样看到两幅图？</h2><p>先看大图里的纹理，再看右边最小的一幅。调高远观显现可以加深轮廓，调高目标柔化可以减轻重影。橙色笔迹标出要保护的近景，保存时会自动隐藏。</p><p>网页在本地运行保色双尺度基础融合。自选图像居中裁方，不上传。智能分频、区域优化和实时 GPU 推理请使用课程提交的 Python 版。</p></dialog>
+<dialog id="sources"><button class="exit">关闭 ×</button><h2>素材与许可</h2><p>以下作品按 <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> 使用，已裁剪、缩放，成图另经融合或重绘。</p>
+<p>麦田　<a href="https://www.flickr.com/photos/colinsd40/3687145877">Colin · Ripening Barley</a><br>飞鸟　<a href="https://www.flickr.com/photos/drleehw/7974367098">Lee Hulbert-Williams · Gull on the wing</a></p>
+<p>海岸　<a href="https://www.flickr.com/photos/nickimm/15606672036">Nicki Mannix · Hawaii</a><br>白犬　<a href="https://www.flickr.com/photos/8136496@N05/5650514671">terren in Virginia · Marcus</a></p>
+<p>树林　<a href="https://www.flickr.com/photos/jorendegroof/15437909917">Joren De Groof · Untitled</a><br>人像　<a href="https://www.flickr.com/photos/tareqsalahuddin/5253191461">Tareq Salahuddin · TSs_</a></p></dialog>
+<dialog id="scales"><button class="exit">关闭 ×</button><h2>同一幅图，六种尺寸</h2><div id="series"></div></dialog></html>
+
